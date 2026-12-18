@@ -76,7 +76,8 @@ class Client:
         self.opener = urllib.request.build_opener(
             NoRedirect(), urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
         self.csrf = None
-        self.tab = str(uuid.uuid4())
+        # ChurchTools erwartet hier eine Ganzzahl (LogTableHandler::getBrowserTab: ?int).
+        self.tab = str(uuid.uuid4().int % (2**31 - 1) + 1)
         self.agendas = {}
         self.backoff_until = 0
         self.cancelled = False

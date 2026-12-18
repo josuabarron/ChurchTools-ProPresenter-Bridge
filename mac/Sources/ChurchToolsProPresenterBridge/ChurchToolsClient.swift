@@ -5,7 +5,8 @@ final class ChurchToolsClient {
     private let token: String
     private let csrfToken: String?
     private var sessionCSRFToken: String?
-    private let browserTabID = UUID().uuidString
+    // ChurchTools erwartet hier eine Ganzzahl (LogTableHandler::getBrowserTab: ?int).
+    private let browserTabID = String(Int32.random(in: 1...Int32.max))
     private let decoder: JSONDecoder
     private var agendaCache: [Int: ChurchToolsAgenda] = [:]
 
